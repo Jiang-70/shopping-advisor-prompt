@@ -56,10 +56,33 @@ Core（必要项：约束满足、证据支撑、方案可行）/ Excellence（�
 
 涉及国补或二手时，把 `modules/` 下对应文件一并粘贴给模型。
 
+### 安装指南（三种方式）
+
+**方式一：临时用（任何 AI，零安装）**
+把下面这句话发给你的 AI（工具不能联网就手动复制 `prompt.md` 全文粘贴）：
+
+> 请打开 https://raw.githubusercontent.com/Jiang-70/shopping-advisor-prompt/main/prompt.md ，把全文作为本次对话的选购咨询规则，之后我的购物问题都按它回答。我的第一个需求是：【产品 + 预算 + 用途】。
+
+**方式二：永久装（豆包工作 / WorkBuddy 等有长期记忆和本地文件的 agent）**
+复制这句话给 agent：
+
+> 请把 https://github.com/Jiang-70/shopping-advisor-prompt 仓库里的 prompt.md 和 modules/ 下的两个文件下载保存到我的模板目录（没有就新建），然后记住这条长期偏好：以后所有购物/物品选购咨询，先读这份 prompt 按它的规则执行（五段输出 + 可信度红线 + 三层自检），涉及国补或二手时一并读 modules 对应文件；第七部分个人约束用我自己的信息填写。
+
+验证：问一句"以后购物咨询按什么规则？"，能答出五段输出即装好。
+
+**方式三：技能包安装（支持 Agent Skills 标准的工具）**
+本仓库含 `SKILL.md`，可作为技能加载：
+- 豆包工作：将仓库打包为 zip，在应用技能页上传导入；
+- Claude Code 等兼容工具：把仓库文件夹放入其 skills 目录（如 `~/.claude/skills/shopping-advisor/`）；
+- 或直接对 agent 说："安装这个技能：https://github.com/Jiang-70/shopping-advisor-prompt "，由 agent 下载放入技能目录。
+
+注意：`modules/` 时效文件须与主框架一起保存；第七部分填使用者自己的约束，不是仓库作者的。
+
 ### 文件结构
 
 ```
 prompt.md                  主框架（复制即用）
+SKILL.md                   技能描述文件（Agent Skills 标准，供技能化安装）
 modules/国补-2026.md        国补细则（2026 年口径，核对日期见文件头）
 modules/二手价格线-2026.md   二手阈值与甜区示例（经验参考值，随行情校准）
 LICENSE                    CC BY 4.0 许可与署名要求
@@ -143,10 +166,33 @@ Search first and answer first; ask missing facts beside the results instead of l
 
 For subsidy or second-hand questions, paste the matching file from `modules/` as well.
 
+### Installation (three ways)
+
+**1. Session-only (any AI, zero install)**
+Send this to your AI (or paste the full `prompt.md` manually if it cannot browse):
+
+> Open https://raw.githubusercontent.com/Jiang-70/shopping-advisor-prompt/main/prompt.md and use its full text as the shopping-consultation rules for this conversation. My first request: [product + budget + use case].
+
+**2. Persistent (agents with long-term memory and a local filesystem, e.g. Doubao Work / WorkBuddy)**
+Send this to your agent:
+
+> Download prompt.md and the two files under modules/ from https://github.com/Jiang-70/shopping-advisor-prompt into my templates folder (create one if missing), then save this long-term preference: for every future shopping consultation, read this prompt first and follow its rules (five-section output + credibility red lines + three-layer self-check); load the matching modules file for subsidy or second-hand questions; fill Section 7 with my own constraints.
+
+Verify by asking "what rules will you follow for shopping questions?" — a five-section answer means it works.
+
+**3. As a skill (tools supporting the Agent Skills standard)**
+This repo ships a `SKILL.md`:
+- Doubao Work: zip the repo and import it on the app's Skills page;
+- Claude Code and compatible tools: place the repo folder into their skills directory (e.g. `~/.claude/skills/shopping-advisor/`);
+- Or simply tell your agent: "Install this skill: https://github.com/Jiang-70/shopping-advisor-prompt".
+
+Note: keep the dated `modules/` files together with the main framework; Section 7 is for the user's own constraints, not the repo author's.
+
 ### Repository structure
 
 ```
 prompt.md                  Main framework (copy and use)
+SKILL.md                   Skill descriptor (Agent Skills standard)
 modules/国补-2026.md        China trade-in subsidy rules (2026 edition, dated)
 modules/二手价格线-2026.md   Second-hand thresholds & examples (empirical, calibrate to market)
 LICENSE                    CC BY 4.0 with attribution requirements
